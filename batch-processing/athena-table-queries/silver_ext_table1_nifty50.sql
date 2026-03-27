@@ -4,4 +4,4 @@ CREATE EXTERNAL TABLE batch_db.nifty50_metadata_silver (
     sector STRING
 )
 STORED AS PARQUET
-LOCATION 's3://stock-market-analysis-project1/silver/cleaned_batch_data/new/';
+LOCATION 's3://stock-market-analysis-project1/silver/cleaned_batch_data/nifty50_metadata/';

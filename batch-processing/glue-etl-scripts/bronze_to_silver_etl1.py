@@ -48,11 +48,14 @@ df = df.withColumn("trade_date", to_date(col("trade_date"), "dd-MMM-yyyy")) \
 df = df.dropna()
 
 # Write to Silver layer in S3 (folders will be created automatically)
-df.write.mode("overwrite").parquet("s3://stock-market-analysis-project1/silver/cleaned_batch_data/")
+df.write.mode("overwrite").parquet("s3://stock-market-analysis-project1/silver/cleaned_batch_data/nifty_1year/")
 
 print("Bronze → Silver ETL completed successfully!")
 
 # Commit the Glue job
 job.commit()
+
+
+
 
 

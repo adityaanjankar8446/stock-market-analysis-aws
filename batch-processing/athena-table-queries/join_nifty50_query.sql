@@ -1,7 +1,7 @@
 CREATE TABLE batch_db.nifty50_gold
 WITH (
     format = 'PARQUET',
-    external_location = 's3://stock-market-analysis-project1/gold/batch/'
+    external_location = 's3://stock-market-analysis-project1/gold/batch/nifty50_gold/'
 ) AS
 SELECT 
     p.symbol,
@@ -15,4 +15,4 @@ SELECT
     p.volume
 FROM batch_db.nifty50_prices_silver p
 JOIN batch_db.nifty50_metadata_silver m
-ON p.symbol = m.symbol
+ON upper(trim(p.symbol)) = upper(trim(m.symbol));

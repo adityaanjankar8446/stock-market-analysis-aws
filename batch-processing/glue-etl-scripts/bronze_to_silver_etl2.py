@@ -19,4 +19,4 @@ df_clean = df.withColumn("date", to_date(col("date"))) \
     .withColumn("volume", col("volume").cast("long"))
 
 # Write to Silver (Parquet)
-df_clean.write.mode("append").parquet("s3://stock-market-analysis-project1/silver/cleaned_batch_data/new/")
+df_clean.write.mode("overwrite").parquet("s3://stock-market-analysis-project1/silver/cleaned_batch_data/nifty50_prices/")
