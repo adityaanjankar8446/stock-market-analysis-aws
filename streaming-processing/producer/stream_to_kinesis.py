@@ -40,9 +40,9 @@ def fetch_and_stream():
         print(" Data sent:", record["timestamp"])
 
     except requests.exceptions.RequestException as e:
-        print("❌ Request error:", e)
+        print(" Request error:", e)
     except Exception as e:
-        print("❌ Error:", e)
+        print(" Error:", e)
 
 # ---------------------------
 # MAIN LOOP

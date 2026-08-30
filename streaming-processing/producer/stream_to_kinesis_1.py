@@ -34,7 +34,7 @@ last_sent_date = None
 # ---------------------------
 def stop_stream(signum, frame):
     global running
-    print("\n⏹️ Stopping streaming...")
+    print("\n Stopping streaming...")
     running = False
 
 signal.signal(signal.SIGINT, stop_stream)
@@ -58,7 +58,7 @@ def fetch_and_stream():
         time_series = data.get("Time Series (Daily)", {})
 
         if not time_series:
-            print("⚠️ No daily data received")
+            print(" No daily data received")
             return
 
         # Get latest available date
@@ -66,7 +66,7 @@ def fetch_and_stream():
 
         # Avoid duplicate send
         if latest_date == last_sent_date:
-            print(f"ℹ️ Already sent data for {latest_date}")
+            print(f"Already sent data for {latest_date}")
             return
 
         values = time_series[latest_date]
@@ -91,23 +91,23 @@ def fetch_and_stream():
 
         last_sent_date = latest_date
 
-        print(f"✅ Daily data streamed for {latest_date}")
+        print(f" Daily data streamed for {latest_date}")
 
     except Exception as e:
-        print("❌ Error:", e)
+        print("Error:", e)
 
 # ---------------------------
 # MAIN LOOP
 # ---------------------------
 def start_stream():
-    print("🚀 Daily streaming started... Press Ctrl+C to stop\n")
+    print(" Daily streaming started... Press Ctrl+C to stop\n")
 
     while running:
         fetch_and_stream()
-        print("⏳ Waiting for next day...")
+        print(" Waiting for next day...")
         time.sleep(SLEEP_INTERVAL)
 
-    print("✅ Streaming stopped.")
+    print("Streaming stopped.")
 
 # ---------------------------
 # ENTRY POINT

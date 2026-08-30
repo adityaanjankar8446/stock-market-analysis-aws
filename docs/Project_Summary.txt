@@ -1,0 +1,93 @@
+Stock Market Analysis Platform with ETL (AWS)
+
+🚀 Project Overview
+
+This project implements a scalable stock market analytics platform on AWS using both batch and real-time (streaming) data pipelines.
+It follows a Medallion Architecture (Bronze → Silver → Gold) to ensure clean, reliable, and analytics-ready data for visualization in Power BI.
+The platform processes NSE & Nifty50 stock data, performs transformations and aggregations, and delivers actionable insights through dashboards.
+
+
+🏗️ Architecture Overview
+
+                ┌───────────────────────────────┐
+                │        DATA SOURCES           │
+                │  CSV (NSE, Nifty50)           │
+                │  Streaming Stock Data         │
+                └───────────────┬────────────── ┘
+                                │
+                                ▼
+                ┌───────────────────────────────┐
+                │        🥉 BRONZE LAYER        │
+                │   Raw Ingested Data           │
+                │   - CSV files                 │
+                │   - Stored as-is              │
+                └───────────────┬────────────── ┘
+                                │
+                                ▼
+                ┌───────────────────────────────┐
+                │        🥈 SILVER LAYER        │
+                │   Cleaned & Transformed Data  │
+                │                               │
+                │   Transformations:            │
+                │   - Remove spaces in columns  │
+                │   - Data type casting         │
+                │   - Date standardization      │
+                │   - Numeric conversion        │
+                │   - Remove nulls & duplicates │
+                └───────────────┬──────────────┘
+                                │
+                                ▼
+                ┌───────────────────────────────┐
+                │        🥇 GOLD LAYER          │
+                │   Aggregated & Curated Data   │
+                │                               │
+                │   Aggregations:               │
+                │   - daily_summary             │
+                │   - monthly_summary           │
+                │   - daily_return              │
+                │   - moving_average            │
+                │   - joins (stock + sector)    │
+                └───────────────┬──────────────┘
+                                │
+                                ▼
+                ┌───────────────────────────────┐
+                │       📊 POWER BI DASHBOARD   │
+                │                               │
+                │   - NSE 1-Year Analysis       │
+                │   - Nifty50 Stock Insights    │
+                │   - Sector-wise Analysis      │
+                │   - Interactive Visuals       │
+                └───────────────────────────────┘
+
+
+
+🎯 Objectives
+
+Ingest historical (batch) and real-time (streaming) stock data
+Clean and standardize raw financial datasets
+Perform analytical transformations and aggregations
+Build scalable and cost-efficient data pipelines
+Enable business insights via interactive dashboards
+
+
+
+Batch Pipeline:
+
+┌───────────────┐ -> ┌───────────────┐ -> ┌───────────────┐ -> ┌───────────────┐ -> ┌───────────────┐ -> ┌───────────────┐
+│ CSV Files     │    │ S3 Bronze     │    │ Glue ETL      │    │ S3 Silver     │    │ Athena / S3 Gold│  │ Power BI      │
+│ NSE/Nifty50   │    │ Raw Data      │    │ Cleaning      │    │ Transformed   │    │ Aggregated Data│     Dashboard     │
+└───────────────┘    └───────────────┘    └───────────────┘    └───────────────┘    └───────────────┘    └───────────────┘
+
+
+
+
+
+Streaming Pipeline:
+
+┌───────────────┐ -> ┌───────────────┐ -> ┌───────────────┐ -> ┌───────────────┐ -> ┌───────────────┐ -> ┌───────────────┐ -> ┌───────────────┐
+│ Python        │    │ Kinesis       │    │ Firehose      │    │ S3 Bronze     │    │ Glue ETL      │    │ S3 Silver     │    │ Athena / S3 Gold│
+│ Producer      │    │ Data Stream   │    │ Delivery      │    │ Raw Data      │    │ Cleaning      │    │ Transformed   │    │ Aggregated Data│
+└───────────────┘    └───────────────┘    └───────────────┘    └───────────────┘    └───────────────┘    └───────────────┘    └───────────────┘
+                                            
+
+
